@@ -1,22 +1,24 @@
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import "../../styles/form.css";
 
-const SkillsSection = ({ skills, setSkills, error }) => {
+type SkillsSectionProps = {
+  skills: string[];
+  setSkills: Dispatch<SetStateAction<string[]>>;
+  error?: string;
+};
+
+const SkillsSection = ({ skills, setSkills, error }: SkillsSectionProps) => {
   const [skillsInput, setSkillsInput] = useState("");
 
   const addSkills = () => {
-    if (skillsInput !== "") {
-      setSkills([...skills, skillsInput]);
+    if (skillsInput.trim() !== "") {
+      setSkills([...skills, skillsInput.trim()]);
       setSkillsInput("");
     }
   };
 
-  const deleteSkills = (item) => {
-    setSkills((prev) =>
-      prev.filter((skill) => {
-        return skill != item;
-      }),
-    );
+  const deleteSkills = (index: number) => {
+    setSkills((prev) => prev.filter((_, skillIndex) => skillIndex !== index));
   };
 
   return (
@@ -31,16 +33,16 @@ const SkillsSection = ({ skills, setSkills, error }) => {
         onChange={(e) => setSkillsInput(e.target.value)}
       />
       {error && <p className="error">{error}</p>}
-      <button type="button" onClick={() => addSkills()}>
+      <button type="button" onClick={addSkills}>
         Add Skills
       </button>
-      {skills.map((tag) => (
-        <div className="list-card" key={tag}>
+      {skills.map((tag, index) => (
+        <div className="list-card" key={`${tag}-${index}`}>
           <p>{tag}</p>
           <button
             className="delete-button"
             type="button"
-            onClick={() => deleteSkills(tag)}
+            onClick={() => deleteSkills(index)}
           >
             Delete
           </button>
