@@ -5,7 +5,7 @@ import "../../styles/form.css";
 export type employeeDataType = {
   name: string;
   email: string;
-  age: number;
+  age: string;
   employmentType: string;
   department: string | null;
   salary: string;
@@ -28,7 +28,7 @@ type FormErrors = {
 function DynamicEmployeeRegistration() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [age, setAge] = useState<number | undefined>();
+  const [age, setAge] = useState<string>("");
   const [employmentType, setEmploymentType] = useState("Permanent");
   const [department, setDepartment] = useState("");
   const [salary, setSalary] = useState("");
@@ -53,7 +53,7 @@ function DynamicEmployeeRegistration() {
 
     if (age === undefined) {
       nextErrors.age = "Age is required";
-    } else if (age < 18 || age > 60) {
+    } else if (Number(age) < 18 || Number(age) > 60) {
       nextErrors.age = "Age should be between 18 and 60";
     }
 
@@ -100,7 +100,7 @@ function DynamicEmployeeRegistration() {
     setEmployeeData({
       name,
       email,
-      age: age ?? 0,
+      age,
       employmentType,
       department,
       salary,
@@ -144,7 +144,7 @@ function DynamicEmployeeRegistration() {
           type="number"
           className="text"
           value={age}
-          onChange={(e) => setAge(Number(e.target.value))}
+          onChange={(e) => setAge(e.target.value)}
         />
         {errors.age && <p className="error">{errors.age}</p>}
         <br />
