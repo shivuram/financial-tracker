@@ -114,11 +114,11 @@ function DynamicEmployeeRegistration() {
       ...(employmentType === "Contract" && rate.trim()
         ? { rate: rate.trim() }
         : {}),
-      skills,
+      skills: [...skills],
     });
-    // After successful validation
     setIsSuccess(true);
   };
+
   return (
     <div className="form-container">
       <h2>Dynamic Employee Registration Form</h2>
@@ -232,6 +232,15 @@ function DynamicEmployeeRegistration() {
               <p>{employeeData.name}</p>
               <p>{employeeData.age}</p>
               <p>{employeeData.employmentType}</p>
+              <p>{employeeData?.department}</p>
+              <p>{employeeData?.salary}</p>
+              <p>{employeeData?.duration}</p>
+              <p>{employeeData?.rate}</p>
+              <p>
+                {employeeData.skills.map((skill) => (
+                  <span>{skill}</span>
+                ))}
+              </p>
             </div>
           )}
         </>
