@@ -82,7 +82,7 @@ function DynamicEmployeeRegistration() {
     }
 
     if (skills.length === 0) {
-      nextErrors.skills = "At least one non-empty skilln required";
+      nextErrors.skills = "At least one non-empty skill required";
     }
 
     setErrors(nextErrors);

@@ -5,8 +5,10 @@ const SkillsSection = ({ skills, setSkills, error }) => {
   const [skillsInput, setSkillsInput] = useState("");
 
   const addSkills = () => {
-    setSkills([...skills, skillsInput]);
-    setSkillsInput("");
+    if (skillsInput !== "") {
+      setSkills([...skills, skillsInput]);
+      setSkillsInput("");
+    }
   };
 
   const deleteSkills = (item) => {
