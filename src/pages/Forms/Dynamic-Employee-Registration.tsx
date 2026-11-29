@@ -7,10 +7,10 @@ export type employeeDataType = {
   email: string;
   age: string;
   employmentType: string;
-  department: string | null;
-  salary: string;
-  duration: string;
-  rate: string;
+  department?: string;
+  salary?: string;
+  duration?: string;
+  rate?: string;
   skills: string[];
 };
 
@@ -102,10 +102,18 @@ function DynamicEmployeeRegistration() {
       email,
       age,
       employmentType,
-      department,
-      salary,
-      duration,
-      rate,
+      ...(employmentType === "Permanent" && department.trim()
+        ? { department: department.trim() }
+        : {}),
+      ...(employmentType === "Permanent" && salary.trim()
+        ? { salary: salary.trim() }
+        : {}),
+      ...(employmentType === "Contract" && duration.trim()
+        ? { duration: duration.trim() }
+        : {}),
+      ...(employmentType === "Contract" && rate.trim()
+        ? { rate: rate.trim() }
+        : {}),
       skills,
     });
     // After successful validation
