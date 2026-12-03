@@ -28,6 +28,8 @@ const SALARY_VALUES = ["30,000", "60,000", "90,000", "70,000"];
 
 const EmployeeDirectory = () => {
   const [employeeData, setEmployeeData] = useState<Response[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   const employeesWithDerivedDetails = employeeData.map((employee) => {
     const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
@@ -48,8 +50,10 @@ const EmployeeDirectory = () => {
       );
       const data = await response.json();
       setEmployeeData(data);
+      setLoading(false);
     } catch (err) {
-      console.log("Error", err);
+      setLoading(false);
+      setError(true);
     }
   };
   useEffect(() => {
@@ -61,6 +65,8 @@ const EmployeeDirectory = () => {
       <p>
         Employee Count <span>{employeeData.length}</span>
       </p>
+      {loading && <p>Loading...</p>}
+      {error && <p>System Error</p>}
       {employeesWithDerivedDetails.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
           <div className="employee-primary">
