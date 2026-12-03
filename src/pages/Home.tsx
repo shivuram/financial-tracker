@@ -36,6 +36,11 @@ const Home = () => {
           <li>
             <NavLink to="/employee-form">Dynamic Registration Form</NavLink>
           </li>
+          <li>
+            <NavLink to="/employee-directory">
+              Employee Directory Management
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </div>
