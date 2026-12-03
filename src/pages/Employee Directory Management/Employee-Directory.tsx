@@ -1,17 +1,46 @@
 import { useEffect, useState } from "react";
+import "../../styles/form.css";
+
+type Address = {
+  city: string;
+};
+
+type Company = {
+  name: string;
+};
 
 type Response = {
   id: number;
   name: string;
   email: string;
-  // company: string;
-  // city: string;
-  department: string;
-  salary: number;
+  address: Address;
+  company: Company;
 };
+
+const DEPARTMENT_VALUES = [
+  "Engineering",
+  "Finance",
+  "Human Resources",
+  "Marketing",
+];
+
+const SALARY_VALUES = ["30,000", "60,000", "90,000", "70,000"];
 
 const EmployeeDirectory = () => {
   const [employeeData, setEmployeeData] = useState<Response[]>([]);
+
+  const employeesWithDerivedDetails = employeeData.map((employee) => {
+    const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
+
+    return {
+      ...employee,
+      department: DEPARTMENT_VALUES[valueIndex],
+      salary: `₹${SALARY_VALUES[valueIndex]}`,
+    };
+  });
+
+  console.log("employeesWithDerivedDetails", employeesWithDerivedDetails);
+
   const fetchEmployees = async () => {
     try {
       const response = await fetch(
@@ -32,14 +61,28 @@ const EmployeeDirectory = () => {
       <p>
         Employee Count <span>{employeeData.length}</span>
       </p>
-      {employeeData.map((employee) => (
-        <>
-          <div className="list-card">
-            <div>{employee.name}</div>
-            <div>{employee.id}</div>
-            <div>{employee.email}</div>
+      {employeesWithDerivedDetails.map((employee) => (
+        <div className="list-card employee-card" key={employee.id}>
+          <div className="employee-primary">
+            <strong>{employee.name}</strong>
+            <span>#{employee.id}</span>
           </div>
-        </>
+          <div className="employee-details">
+            <span>{employee.email}</span>
+            <span>{employee.address.city}</span>
+            <span>{employee.company.name}</span>
+          </div>
+          <div className="employee-meta">
+            <span>
+              <small>Department</small>
+              {employee.department}
+            </span>
+            <span>
+              <small>Salary</small>
+              {employee.salary}
+            </span>
+          </div>
+        </div>
       ))}
     </div>
   );

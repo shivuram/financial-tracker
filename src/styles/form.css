@@ -220,3 +220,47 @@ button:disabled {
 .delete-button:hover {
   background: #dc2626;
 }
+
+.employee-card {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(180px, 1.5fr) minmax(
+      180px,
+      1fr
+    );
+  align-items: center;
+  width: min(900px, 100%);
+}
+
+.employee-primary,
+.employee-details,
+.employee-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.employee-primary span,
+.employee-details,
+.employee-meta small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.employee-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.employee-meta span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+@media (max-width: 650px) {
+  .employee-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
