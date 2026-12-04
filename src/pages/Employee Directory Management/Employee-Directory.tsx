@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "../../styles/form.css";
+import EmployeeFilters from "./components/EmployeeFilters";
 
 type Address = {
   city: string;
@@ -80,6 +81,7 @@ const EmployeeDirectory = () => {
       <p>
         Employee Count <span>{employeeData.length}</span>
       </p>
+      <EmployeeFilters />
       {employeesWithDerivedDetails.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
           <div className="employee-primary">
