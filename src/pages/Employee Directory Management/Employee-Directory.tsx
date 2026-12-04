@@ -9,7 +9,7 @@ type Company = {
   name: string;
 };
 
-type Response = {
+type EmployeeApiRecord = {
   id: number;
   name: string;
   email: string;
@@ -24,11 +24,11 @@ const DEPARTMENT_VALUES = [
   "Marketing",
 ];
 
-const SALARY_VALUES = ["30,000", "60,000", "90,000", "70,000"];
+const SALARY_VALUES = [30000, 60000, 90000, 70000];
 
 const EmployeeDirectory = () => {
-  const [employeeData, setEmployeeData] = useState<Response[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [employeeData, setEmployeeData] = useState<EmployeeApiRecord[]>([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
   const employeesWithDerivedDetails = employeeData.map((employee) => {
@@ -45,28 +45,41 @@ const EmployeeDirectory = () => {
 
   const fetchEmployees = async () => {
     try {
+      setLoading(true);
       const response = await fetch(
         "https://jsonplaceholder.typicode.com/users",
       );
+      if (!response.ok) {
+        setError(true);
+      }
       const data = await response.json();
       setEmployeeData(data);
-      setLoading(false);
     } catch (err) {
       setLoading(false);
       setError(true);
+    } finally {
+      setLoading(false);
     }
   };
+
   useEffect(() => {
     fetchEmployees();
   }, []);
+
+  if (error) {
+    return <p>Error</p>;
+  }
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
   return (
     <div className="list">
       <h2>Employee Directory management</h2>
       <p>
         Employee Count <span>{employeeData.length}</span>
       </p>
-      {loading && <p>Loading...</p>}
-      {error && <p>System Error</p>}
       {employeesWithDerivedDetails.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
           <div className="employee-primary">
