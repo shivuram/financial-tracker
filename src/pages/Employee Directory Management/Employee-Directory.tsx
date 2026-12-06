@@ -32,6 +32,7 @@ const EmployeeDirectory = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("");
 
   const employeesWithDerivedDetails = employeeData.map((employee) => {
     const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
@@ -45,6 +46,13 @@ const EmployeeDirectory = () => {
 
   const filteredAndSortedEmployees = useMemo(() => {
     let data = [...employeesWithDerivedDetails];
+
+    // filter by department
+    if (departmentFilter) {
+      data = data.filter((emp) => {
+        return emp.department === departmentFilter;
+      });
+    }
 
     // search by employee name
     if (search.trim()) {
@@ -97,7 +105,11 @@ const EmployeeDirectory = () => {
       <p>
         Employee Count <span>{employeeData.length}</span>
       </p>
-      <EmployeeFilters setSearch={setSearch} />
+      <EmployeeFilters
+        setSearch={setSearch}
+        setDepartmentFilter={setDepartmentFilter}
+        departmentFilter={departmentFilter}
+      />
       {filteredAndSortedEmployees.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
           <div className="employee-primary">
