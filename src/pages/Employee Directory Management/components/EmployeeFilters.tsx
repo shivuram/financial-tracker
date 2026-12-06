@@ -2,12 +2,16 @@ type filterProps = {
   setSearch: (val: string) => void;
   setDepartmentFilter: (val: string) => void;
   departmentFilter: string;
+  sortOrder: string;
+  setSortOrder: (val: string) => void;
 };
 
 function EmployeeFilters({
   setSearch,
   setDepartmentFilter,
   departmentFilter,
+  sortOrder,
+  setSortOrder,
 }: filterProps) {
   return (
     <>
@@ -24,16 +28,18 @@ function EmployeeFilters({
           <option value="Human Resources">Human Resources</option>
           <option value="Marketing">Marketing</option>
         </select>
-        {/* <label htmlFor="sort">Sort By</label>
+        <label htmlFor="sort">Sort By</label>
         <select
           id="sort"
-          //   value={sortOrder}
-          //   onChange={(e) => setSortOrder(e.target.value)}
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
         >
-          <option value="">None</option>
-          <option value="high">Amount (High → Low)</option>
-          <option value="low">Amount (Low → High)</option>
-        </select> */}
+          <option value="">Default</option>
+          <option value="NameA-Z">Name (A-Z)</option>
+          <option value="NameZ-A">Name (Z-A)</option>
+          <option value="SalaryLowToHigh">Salary (Low-high)</option>
+          <option value="SalaryHighToLow">Salary (High-Low)</option>
+        </select>
       </div>
       <input
         type="text"

@@ -33,6 +33,7 @@ const EmployeeDirectory = () => {
   const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("");
+  const [sortOrder, setSortOrder] = useState("");
 
   const employeesWithDerivedDetails = employeeData.map((employee) => {
     const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
@@ -40,7 +41,7 @@ const EmployeeDirectory = () => {
     return {
       ...employee,
       department: DEPARTMENT_VALUES[valueIndex],
-      salary: `₹${SALARY_VALUES[valueIndex]}`,
+      salary: `${SALARY_VALUES[valueIndex]}`,
     };
   });
 
@@ -63,8 +64,23 @@ const EmployeeDirectory = () => {
       });
     }
 
+    // Sort by salary
+    if (sortOrder === "SalaryHighToLow") {
+      data.sort((a, b) => {
+        return Number(b.salary) - Number(a.salary);
+      });
+    } else if (sortOrder === "SalaryLowToHigh") {
+      data.sort((a, b) => {
+        return Number(a.salary) - Number(b.salary);
+      });
+    } else if (sortOrder === "NameZ-A") {
+      data.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sortOrder === "NameA-Z") {
+      data.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
     return data;
-  }, [employeesWithDerivedDetails, search]);
+  }, [employeesWithDerivedDetails, search, sortOrder, departmentFilter]);
 
   console.log("filteredAndSortedEmployees", filteredAndSortedEmployees);
 
@@ -109,6 +125,8 @@ const EmployeeDirectory = () => {
         setSearch={setSearch}
         setDepartmentFilter={setDepartmentFilter}
         departmentFilter={departmentFilter}
+        sortOrder={sortOrder}
+        setSortOrder={setSortOrder}
       />
       {filteredAndSortedEmployees.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
@@ -128,6 +146,7 @@ const EmployeeDirectory = () => {
             </span>
             <span>
               <small>Salary</small>
+              <small>₹</small>
               {employee.salary}
             </span>
           </div>
