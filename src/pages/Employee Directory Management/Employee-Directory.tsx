@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "../../styles/form.css";
 import EmployeeFilters from "./components/EmployeeFilters";
 
@@ -31,6 +31,7 @@ const EmployeeDirectory = () => {
   const [employeeData, setEmployeeData] = useState<EmployeeApiRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [search, setSearch] = useState("");
 
   const employeesWithDerivedDetails = employeeData.map((employee) => {
     const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
@@ -42,7 +43,22 @@ const EmployeeDirectory = () => {
     };
   });
 
-  console.log("employeesWithDerivedDetails", employeesWithDerivedDetails);
+  const filteredAndSortedEmployees = useMemo(() => {
+    let data = [...employeesWithDerivedDetails];
+
+    // search by employee name
+    if (search.trim()) {
+      data = data.filter((emp) => {
+        if (emp.name.toLowerCase().includes(search.toLowerCase())) {
+          return emp;
+        }
+      });
+    }
+
+    return data;
+  }, [employeesWithDerivedDetails, search]);
+
+  console.log("filteredAndSortedEmployees", filteredAndSortedEmployees);
 
   const fetchEmployees = async () => {
     try {
@@ -81,8 +97,8 @@ const EmployeeDirectory = () => {
       <p>
         Employee Count <span>{employeeData.length}</span>
       </p>
-      <EmployeeFilters />
-      {employeesWithDerivedDetails.map((employee) => (
+      <EmployeeFilters setSearch={setSearch} />
+      {filteredAndSortedEmployees.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
           <div className="employee-primary">
             <strong>{employee.name}</strong>
