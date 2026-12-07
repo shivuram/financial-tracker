@@ -1,4 +1,5 @@
-type filterProps = {
+type FilterProps = {
+  search: string;
   setSearch: (val: string) => void;
   setDepartmentFilter: (val: string) => void;
   departmentFilter: string;
@@ -7,12 +8,13 @@ type filterProps = {
 };
 
 function EmployeeFilters({
+  search,
   setSearch,
   setDepartmentFilter,
   departmentFilter,
   sortOrder,
   setSortOrder,
-}: filterProps) {
+}: FilterProps) {
   const resetHandler = () => {
     setDepartmentFilter("");
     setSearch("");
@@ -52,6 +54,7 @@ function EmployeeFilters({
         type="text"
         placeholder="Search..."
         className="search"
+        value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
     </>

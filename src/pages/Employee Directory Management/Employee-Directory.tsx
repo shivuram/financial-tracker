@@ -35,15 +35,17 @@ const EmployeeDirectory = () => {
   const [departmentFilter, setDepartmentFilter] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
-  const employeesWithDerivedDetails = employeeData.map((employee) => {
-    const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
+  const employeesWithDerivedDetails = useMemo(() => {
+    return employeeData.map((employee) => {
+      const valueIndex = (employee.id - 1) % DEPARTMENT_VALUES.length;
 
-    return {
-      ...employee,
-      department: DEPARTMENT_VALUES[valueIndex],
-      salary: `${SALARY_VALUES[valueIndex]}`,
-    };
-  });
+      return {
+        ...employee,
+        department: DEPARTMENT_VALUES[valueIndex],
+        salary: `${SALARY_VALUES[valueIndex]}`,
+      };
+    });
+  }, [employeeData]);
 
   const filteredAndSortedEmployees = useMemo(() => {
     let data = [...employeesWithDerivedDetails];
@@ -58,7 +60,7 @@ const EmployeeDirectory = () => {
     // search by employee name
     if (search.trim()) {
       data = data.filter((emp) => {
-        if (emp.name.toLowerCase().includes(search.toLowerCase())) {
+        if (emp.name.toLowerCase().includes(search.trim().toLowerCase())) {
           return emp;
         }
       });
@@ -92,11 +94,11 @@ const EmployeeDirectory = () => {
       );
       if (!response.ok) {
         setError(true);
+        return;
       }
       const data = await response.json();
       setEmployeeData(data);
     } catch (err) {
-      setLoading(false);
       setError(true);
     } finally {
       setLoading(false);
@@ -115,6 +117,10 @@ const EmployeeDirectory = () => {
     return <p>Loading...</p>;
   }
 
+  // if (filteredAndSortedEmployees.length === 0) {
+  //   return <p className="no-transactions">No employees found </p>;
+  // }
+
   return (
     <div className="list">
       <h2>Employee Directory management</h2>
@@ -122,12 +128,16 @@ const EmployeeDirectory = () => {
         Employee Count <span>{employeeData.length}</span>
       </p>
       <EmployeeFilters
+        search={search}
         setSearch={setSearch}
         setDepartmentFilter={setDepartmentFilter}
         departmentFilter={departmentFilter}
         sortOrder={sortOrder}
         setSortOrder={setSortOrder}
       />
+      {filteredAndSortedEmployees.length === 0 && (
+        <div className="no-transactions">No employees found </div>
+      )}
       {filteredAndSortedEmployees.map((employee) => (
         <div className="list-card employee-card" key={employee.id}>
           <div className="employee-primary">

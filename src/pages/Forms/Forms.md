@@ -24,3 +24,10 @@ Sort employees by name & salary
 Reset Filters
 
 Loading, Error & Empty States
+
+## Things to learn
+
+1. Investigate how to maintain a stable function reference or define the fetching logic in the appropriate scope.inside useEffect
+   Concept: useCallback, useEffect dependencies and function references.
+
+2. Concept: Referential equality and memoization. usememo
