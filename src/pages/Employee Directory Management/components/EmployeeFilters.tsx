@@ -13,6 +13,12 @@ function EmployeeFilters({
   sortOrder,
   setSortOrder,
 }: filterProps) {
+  const resetHandler = () => {
+    setDepartmentFilter("");
+    setSearch("");
+    setSortOrder("");
+  };
+
   return (
     <>
       <div className="filtering">
@@ -40,6 +46,7 @@ function EmployeeFilters({
           <option value="SalaryLowToHigh">Salary (Low-high)</option>
           <option value="SalaryHighToLow">Salary (High-Low)</option>
         </select>
+        <button onClick={() => resetHandler()}>Reset</button>
       </div>
       <input
         type="text"
