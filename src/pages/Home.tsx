@@ -41,6 +41,11 @@ const Home = () => {
               Employee Directory Management
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/shopping-cart-management">
+              Shopping Cart Management
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </div>

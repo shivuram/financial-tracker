@@ -30,4 +30,28 @@ Loading, Error & Empty States
 1. Investigate how to maintain a stable function reference or define the fetching logic in the appropriate scope.inside useEffect
    Concept: useCallback, useEffect dependencies and function references.
 
-2. Concept: Referential equality and memoization. usememo
+2. Concept: Referential equality and memoization. usememo. referential equality problem.
+3. Why does accessing a let variable before initialization produce a ReferenceError?
+
+# THeory
+
+## Things Learned Javascript
+
+- let, var, const
+- Hoisting
+- Scope - Block Scope, Global Scope, Functional Scope
+- Data Types
+- Parameters are variables in the function definition. Arguments are the actual values passed when calling the function.
+- Functions
+- Closures - Still need to learn more
+
+## Things Learned React
+
+- Components, JSX,
+- Props (Parent to child),callback props (child to parent)
+- State, Functional state updates
+  - Key interview takeaway: Use functional state updates when your next state depends on the previous state, especially when multiple updates are queued.
+- Both props and state changes can cause components to render again.
+- lifting state up.
+
+## Things Learned Zustand, React Query

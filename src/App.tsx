@@ -14,6 +14,7 @@ import Form from "./pages/Forms/Forms";
 import Practicing from "./pages/Practicing/Practicing";
 import DynamicEmployeeRegistration from "./pages/Forms/Dynamic-Employee-Registration";
 import EmployeeDirectory from "./pages/Employee Directory Management/Employee-Directory";
+import ShoppingCartManagement from "./pages/Shopping Cart Management/Shopping-Cart-Management";
 
 function App() {
   return (
@@ -43,6 +44,10 @@ function App() {
             element={<DynamicEmployeeRegistration />}
           />
           <Route path="/employee-directory" element={<EmployeeDirectory />} />
+          <Route
+            path="/shopping-cart-management"
+            element={<ShoppingCartManagement />}
+          />
         </Routes>
       </BrowserRouter>
     </>
