@@ -105,6 +105,17 @@ const ShoppingCartManagement = () => {
     });
   };
 
+  const deleteProduct = (product) => {
+    setCart((prevCart) => {
+      const filteredCart = prevCart.filter((item) => {
+        if (item.id !== product.id) {
+          return item;
+        }
+      });
+      return filteredCart;
+    });
+  };
+
   const addToCart = (product: Products) => {
     setCart((prevCart) => {
       const cartItem = prevCart.find((item) => item.id === product.id);
@@ -159,7 +170,11 @@ const ShoppingCartManagement = () => {
           </div>
         ))}
       </div>
-      <ShoppingCart cart={cart} updateQuantity={updateQuantity} />
+      <ShoppingCart
+        cart={cart}
+        updateQuantity={updateQuantity}
+        deleteProduct={deleteProduct}
+      />
       <CartSummary />
     </>
   );
