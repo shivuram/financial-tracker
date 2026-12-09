@@ -1,4 +1,4 @@
-const ShoppingCart = ({ cart }) => {
+const ShoppingCart = ({ cart, updateQuantity }) => {
   return (
     <div>
       <div className="list">
@@ -9,12 +9,17 @@ const ShoppingCart = ({ cart }) => {
             <p>${product.price}</p>
             <p>Stock: {product.stock}</p>
             <p>
-              <span>+</span>
+              <button onClick={() => updateQuantity(product, "increment")}>
+                +
+              </button>
               {product.quantity}
-              <span>-</span>
+              <button onClick={() => updateQuantity(product, "decrement")}>
+                -
+              </button>
             </p>
             <p>Quantity: Quantity Value x price = Total</p>
             <p>Total</p>
+            <button>Delete</button>
           </div>
         ))}
       </div>

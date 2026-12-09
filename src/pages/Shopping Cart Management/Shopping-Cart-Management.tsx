@@ -75,6 +75,36 @@ const ShoppingCartManagement = () => {
   const [products] = useState<Products[]>(initialData);
   const [cart, setCart] = useState<CartItem[]>([]);
 
+  const updateQuantity = (product, operator) => {
+    setCart((prevCart) => {
+      const matchingProduct = prevCart.find((item) => item.id === product.id);
+      if (matchingProduct) {
+        const updatedCart = prevCart.map((item) => {
+          if (item.id === product.id) {
+            if (operator === "increment") {
+              return {
+                ...item,
+                quantity:
+                  item.quantity !== product.stock
+                    ? item.quantity + 1
+                    : item.quantity,
+              };
+            } else {
+              return {
+                ...item,
+                quantity:
+                  item.quantity !== 1 ? item.quantity - 1 : item.quantity,
+              };
+            }
+          } else {
+            return item;
+          }
+        });
+        return updatedCart;
+      }
+    });
+  };
+
   const addToCart = (product: Products) => {
     setCart((prevCart) => {
       const cartItem = prevCart.find((item) => item.id === product.id);
@@ -129,7 +159,7 @@ const ShoppingCartManagement = () => {
           </div>
         ))}
       </div>
-      <ShoppingCart cart={cart} />
+      <ShoppingCart cart={cart} updateQuantity={updateQuantity} />
       <CartSummary />
     </>
   );

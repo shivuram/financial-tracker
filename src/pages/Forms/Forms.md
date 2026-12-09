@@ -44,6 +44,11 @@ Loading, Error & Empty States
 - Parameters are variables in the function definition. Arguments are the actual values passed when calling the function.
 - Functions
 - Closures - Still need to learn more
+- Array Methods
+- Objects
+- Destructuring
+- Spread and Rest operators
+  - One important detail: spread creates a shallow copy, not a deep copy. Nested objects can still share reference
 
 ## Things Learned React
 
