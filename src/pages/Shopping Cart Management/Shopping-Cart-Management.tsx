@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import ShoppingCart from "./components/ShoppingCart";
 import CartSummary from "./components/CartSummary";
 
@@ -160,15 +160,26 @@ const ShoppingCartManagement = () => {
     <>
       <div className="list">
         <h2>Shopping Cart Management</h2>
-        {products.map((product) => (
-          <div className="list-card">
-            <p>{product.product}</p>
-            <p>{product.category}</p>
-            <p>${product.price}</p>
-            <p>Stock: {product.stock}</p>
-            <button onClick={() => addToCart(product)}>Add to Cart</button>
-          </div>
-        ))}
+        {products.map((product) => {
+          const cartItem = cart.find((item) => item.id === product.id);
+          const availableStock = product.stock - (cartItem?.quantity ?? 0);
+
+          return (
+            <div className="list-card" key={product.id}>
+              <p>{product.product}</p>
+              <p>{product.category}</p>
+              <p>${product.price}</p>
+              <p>Available Stock: {availableStock}</p>
+
+              <button
+                onClick={() => addToCart(product)}
+                disabled={availableStock === 0}
+              >
+                {availableStock === 0 ? "Out of Stock" : "Add to Cart"}
+              </button>
+            </div>
+          );
+        })}
       </div>
       <ShoppingCart
         cart={cart}
