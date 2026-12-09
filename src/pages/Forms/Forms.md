@@ -55,7 +55,7 @@ Loading, Error & Empty States
 - Components, JSX,
 - Props (Parent to child),callback props (child to parent)
 - State, Functional state updates
-  - Key interview takeaway: Use functional state updates when your next state depends on the previous state, especially when multiple updates are queued.
+  - Key interview takeaway: Use functional state updates when your next state depends on the previous state, especially when multiple updates are queued. how functional state updates are queued and processed sequentially.
 - Both props and state changes can cause components to render again.
 - lifting state up.
 
