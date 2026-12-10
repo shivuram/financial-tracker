@@ -43,7 +43,9 @@ const ShoppingCart = ({ cart, updateQuantity, deleteProduct }) => {
             );
           })
         ) : (
-          <p className="cart-empty">Cart is empty. Please add products.</p>
+          <p className="cart-empty">
+            Your cart is empty. Add products from the catalogue to get started.
+          </p>
         )}
       </div>
     </div>
