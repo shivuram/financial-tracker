@@ -258,6 +258,65 @@ button:disabled {
   gap: 3px;
 }
 
+.cart-summary {
+  max-width: 420px;
+  margin: 20px 0;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.cart-summary h2 {
+  margin: 0 0 14px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.cart-summary-details p,
+.cart-summary-total,
+.cart-summary-total p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-summary-details p {
+  margin: 8px 0;
+  color: #64748b;
+}
+
+.cart-summary-details strong {
+  color: #334155;
+}
+
+.cart-summary-total {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cart-summary-total p {
+  width: 100%;
+  margin: 0;
+  color: #1e293b;
+}
+
+.cart-summary-total strong {
+  font-size: 18px;
+}
+
+.cart-summary-total button {
+  margin-left: 12px;
+  padding: 8px 12px;
+  color: #fff;
+  background: #ef4444;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
 @media (max-width: 650px) {
   .employee-card {
     grid-template-columns: 1fr;

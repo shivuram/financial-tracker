@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import ShoppingCart from "./components/ShoppingCart";
 import CartSummary from "./components/CartSummary";
 
@@ -75,7 +75,7 @@ const ShoppingCartManagement = () => {
   const [products] = useState<Products[]>(initialData);
   const [cart, setCart] = useState<CartItem[]>([]);
 
-  const updateQuantity = (product, operator) => {
+  const updateQuantity = (product: Products, operator: string) => {
     setCart((prevCart) => {
       const matchingProduct = prevCart.find((item) => item.id === product.id);
       if (matchingProduct) {
@@ -105,7 +105,7 @@ const ShoppingCartManagement = () => {
     });
   };
 
-  const deleteProduct = (product) => {
+  const deleteProduct = (product: Products) => {
     setCart((prevCart) => {
       const filteredCart = prevCart.filter((item) => {
         if (item.id !== product.id) {
@@ -186,7 +186,7 @@ const ShoppingCartManagement = () => {
         updateQuantity={updateQuantity}
         deleteProduct={deleteProduct}
       />
-      <CartSummary />
+      <CartSummary cart={cart} clearCart={() => setCart([])} />
     </>
   );
 };
