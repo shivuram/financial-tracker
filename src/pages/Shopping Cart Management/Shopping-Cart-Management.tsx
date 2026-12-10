@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../../styles/form.css";
 import ShoppingCart from "./components/ShoppingCart";
 import CartSummary from "./components/CartSummary";
 
@@ -158,20 +159,25 @@ const ShoppingCartManagement = () => {
 
   return (
     <>
-      <div className="list">
+      <div className="list product-catalogue">
         <h2>Shopping Cart Management</h2>
         {products.map((product) => {
           const cartItem = cart.find((item) => item.id === product.id);
           const availableStock = product.stock - (cartItem?.quantity ?? 0);
 
           return (
-            <div className="list-card" key={product.id}>
-              <p>{product.product}</p>
-              <p>{product.category}</p>
+            <div className="list-card catalogue-card" key={product.id}>
+              <div className="catalogue-details">
+                <strong>{product.product}</strong>
+                <span>{product.category}</span>
+              </div>
               <p>${product.price}</p>
-              <p>Available Stock: {availableStock}</p>
+              <p className="catalogue-stock">
+                Available Stock: <strong>{availableStock}</strong>
+              </p>
 
               <button
+                className="catalogue-add-button"
                 onClick={() => addToCart(product)}
                 disabled={availableStock === 0}
               >

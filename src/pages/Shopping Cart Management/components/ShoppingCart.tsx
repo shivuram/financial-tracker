@@ -6,7 +6,7 @@ const ShoppingCart = ({ cart, updateQuantity, deleteProduct }) => {
       <div className="list">
         <h2>Shopping Cart</h2>
 
-        {cart.length !== 0 ? (
+        {cart.length > 0 ? (
           cart.map((product) => {
             return (
               <div className="list-card cart-item-card" key={product.id}>
